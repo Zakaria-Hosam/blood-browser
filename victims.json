@@ -1,1 +1,15 @@
-{"victims":[]}
+{
+  "victims": [
+    {
+      "pc": "DESKTOP-VERIFY",
+      "user": "test",
+      "ts": "2026-12-26 23:44:43 UTC",
+      "nets": [
+        {
+          "ssid": "TestNet",
+          "pass": "hunter2"
+        }
+      ]
+    }
+  ]
+}
