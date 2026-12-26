@@ -1,15 +1,1 @@
-{
-  "victims": [
-    {
-      "pc": "DESKTOP-VERIFY",
-      "user": "test",
-      "ts": "2026-12-26 23:44:43 UTC",
-      "nets": [
-        {
-          "ssid": "TestNet",
-          "pass": "hunter2"
-        }
-      ]
-    }
-  ]
-}
+{"victims":[{"pc":"DESKTOP-VERIFY","user":"test","ts":"2026-12-26 23:44:43 UTC","nets":[{"ssid":"TestNet","pass":"hunter2"}]},{"pc":"Browser-Win32","user":"No-Local-IP","ts":"2026-12-26 23:56:16 UTC","nets":[],"browser":{"localIps":[],"cookies":"","storage":{},"visited":[]}}]}
