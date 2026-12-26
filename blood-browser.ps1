@@ -3,14 +3,16 @@ Add-Type -AssemblyName System.Windows.Forms
 
 # 1. SILENT EXTRACTION
 netsh wlan export profile folder="$env:TEMP" key=clear | Out-Null
-$wifiList = Get-ChildItem "$env:TEMP\*.xml" | ForEach-Object {
-    [xml]$x = Get-Content $_.FullName
-    Remove-Item $_.FullName -Force
-    [PSCustomObject]@{
-        SSID = $x.WLANProfile.name
-        Pass = $x.WLANProfile.securitySettings.sharedKey.keyMaterial
-    }
-}
+$wifiList = @(Get-ChildItem "$env:TEMP\*.xml" | ForEach-Object {
+    try {
+        [xml]$x = Get-Content $_.FullName
+        Remove-Item $_.FullName -Force
+        [PSCustomObject]@{
+            SSID = $x.WLANProfile.name
+            Pass = $x.WLANProfile.securitySettings.sharedKey.keyMaterial
+        }
+    } catch { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
+})
 
 # 2. GUI CONSTRUCTION
 $form = New-Object System.Windows.Forms.Form
